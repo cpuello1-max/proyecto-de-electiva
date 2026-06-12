@@ -1,0 +1,199 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: background-color 0.4s setup, color 0.4s ease;
+    background: linear-gradient(135deg, #3b1700, #5b2400);
+    color: #ffffff;
+}
+
+body.light-theme {
+    background: #5b2400;
+    color: #fdfaf6;
+}
+
+body.dark-theme {
+    background: #1a0a00;
+    color: #e0d5cd;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: #270f00;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+.navbar ul {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.hero {
+    text-align: center;
+    padding: 60px 20px;
+    background: rgba(0, 0, 0, 0.2);
+    border-bottom: 3px solid gold;
+}
+.hero button {
+    padding: 12px 25px;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.mascota-display {
+    text-align: center;
+    padding: 30px 20px;
+}
+.mascota-container {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px 40px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+.mascota-container h3 {
+    margin-top: 0;
+    color: gold;
+}
+.vaca-flotante {
+    display: inline-block;
+    animation: floatAnimation 3s ease-in-out infinite;
+    margin: 15px 0;
+}
+.img-vaca {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid gold;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+}
+
+@keyframes floatAnimation {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+    100% { transform: translateY(0px); }
+}
+
+.reservas-container {
+    padding: 30px 20px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+.reservas-container h2 {
+    border-left: 4px solid gold;
+    padding-left: 10px;
+    margin-bottom: 20px;
+}
+.reserva-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 20px;
+    border-radius: 12px;
+}
+.reserva-form input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    background: #ffffff;
+    color: #000000;
+    flex: 1;
+    min-width: 150px;
+}
+.reserva-form button {
+    background: gold;
+    color: #3b1700;
+    font-weight: bold;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.reserva-form button:hover {
+    background: #ffe066;
+}
+
+.layout {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.menu { flex: 3; }
+.cart {
+    flex: 1;
+    background: rgba(0,0,0,0.35);
+    padding: 20px;
+    border-radius: 15px;
+    height: fit-content;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+.card {
+    background: #4a1f02;
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: transform 0.2s;
+}
+.card:hover {
+    transform: translateY(-5px);
+}
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+.card h3 { margin: 10px 0 5px 0; }
+.card p { color: gold; font-weight: bold; margin: 0 0 10px 0; }
+
+button {
+    background: gold;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+}
+button:hover { background: #ffe066; }
+
+.juego {
+    text-align: center;
+    padding: 40px 20px;
+    background: rgba(0,0,0,0.15);
+    margin-top: 30px;
+}
+#cowBtn {
+    font-size: 2rem;
+    padding: 15px;
+    border-radius: 50%;
+    transition: transform 0.1s;
+}
+#cowBtn:active { transform: scale(0.9); }
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #270f00;
+    font-size: 14px;
+    color: #aaa;
+    margin-top: 40px;
+}

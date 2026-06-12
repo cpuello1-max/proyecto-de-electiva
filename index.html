@@ -1,191 +1,83 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Perfil PRO.2 - Carlos</title>
-
-<style>
-:root {
-    --color-principal: #4facfe;
-    --color-secundario: #00f2fe;
-    --fondo: #f4f6f9;
-    --texto: #333;
-}
-
-body.dark {
-    --fondo: #1e1e1e;
-    --texto: #fff;
-}
-
-body {
-    margin: 0;
-    font-family: 'Segoe UI', sans-serif;
-    background: var(--fondo);
-    color: var(--texto);
-    transition: 0.4s;
-}
-
-/* HEADER */
-header {
-    background: linear-gradient(135deg, var(--color-principal), var(--color-secundario));
-    color: white;
-    padding: 30px;
-    text-align: center;
-}
-
-/* FOTO */
-.perfil-img {
-    width: 120px;
-    border-radius: 50%;
-    border: 4px solid white;
-    margin-top: 10px;
-}
-
-/* CONTENEDOR */
-.container {
-    width: 90%;
-    max-width: 800px;
-    margin: auto;
-}
-
-/* TARJETAS */
-.card {
-    background: white;
-    padding: 20px;
-    margin: 20px 0;
-    border-radius: 15px;
-    box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
-    transition: transform 0.3s;
-}
-
-body.dark .card {
-    background: #2a2a2a;
-}
-
-.card:hover {
-    transform: scale(1.03);
-}
-
-/* BOTONES */
-button {
-    padding: 10px 15px;
-    border: none;
-    background: var(--color-principal);
-    color: white;
-    border-radius: 8px;
-    cursor: pointer;
-}
-
-button:hover {
-    opacity: 0.8;
-}
-
-/* INPUT */
-textarea {
-    width: 100%;
-    border-radius: 10px;
-    padding: 10px;
-}
-
-/* JUEGO */
-.game {
-    font-size: 20px;
-    margin-top: 10px;
-}
-
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rancho Llanero - Premium</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
 
-<header>
-    <h1>👤 Carlos Andres</h1>
-    <p>Estudiante | Programador 💻</p>
-    <img src="https://i.pravatar.cc/150" class="perfil-img">
-    <br><br>
-    <button onclick="modoOscuro()">🌙 Modo Oscuro</button>
-</header>
+    <nav class="navbar">
+        <div class="logo">Rancho Llanero</div>
+        <ul>
+            <li><a href="#">Inicio</a></li>
+            <li><a href="#menu-section">Menú</a></li>
+            <li><a href="#reservas-section">Reservas</a></li>
+            <li><a href="#juego-section">Juegos</a></li>
+            <li id="themeToggleBtn" onclick="toggleTheme()" style="cursor:pointer; background:rgba(255,255,255,0.2); padding: 5px 12px; border-radius: 15px;">🌓 Modo</li>
+        </ul>
+    </nav>
 
-<div class="container">
+    <header class="hero">
+        <h1>La mejor experiencia llanera</h1>
+        <p>Vacas Highland • Carnes Premium • Ambiente Familiar</p>
+        <button onclick="document.getElementById('reservas-section').scrollIntoView({behavior: 'smooth'})">Reservar Mesa</button>
+    </header>
 
-<div class="card">
-    <h2>📌 Información</h2>
-    <p><b>Edad:</b> 20 años</p>
-    <p><b>Ciudad:</b> Barrancabermeja</p>
-</div>
+    <section class="mascota-display">
+        <div class="mascota-container">
+            <h3>Mascota Highland</h3>
+            <div class="vaca-flotante">
+                <img src="https://juannavarroseleccion.es/wp-content/uploads/2025/04/MOD-1.png" alt="Vaca Highland" class="img-vaca">
+            </div>
+            <p id="tip">Combina tu plato con una limonada especial</p>
+        </div>
+    </section>
 
-<div class="card">
-    <h2>🎯 Pasatiempos</h2>
-    <p>Programar, escuchar música y aprender tecnología</p>
-    <button onclick="like()">👍 Me gusta (<span id="likes">0</span>)</button>
-</div>
+    <section id="reservas-section" class="reservas-container">
+        <h2> Reservas</h2>
+        <form id="reservationForm" onsubmit="realizarReserva(event)" class="reserva-form">
+            <input type="text" id="resNombre" placeholder="Nombre completo" required>
+            <input type="date" id="resFecha" required>
+            <input type="time" id="resHora" required>
+            <input type="number" id="resPersonas" placeholder="Cantidad de personas" min="1" required>
+            <button type="submit">Confirmar Reserva</button>
+        </form>
+    </section>
 
-<div class="card">
-    <h2>🍕 Favoritos</h2>
-    <p>Comida: Pizza</p>
-    <p>Color: Azul</p>
-</div>
+    <div id="menu-section" class="layout">
+        <section class="menu">
+            <h2>Menú Principal</h2>
+            <div id="productos" class="grid"></div>
+        </section>
 
-<div class="card">
-    <h2>😎 Datos Curiosos</h2>
-    <ul>
-        <li>Aprendo rápido</li>
-        <li>Me gustan los retos</li>
-        <li>Me enfoco mucho en programar</li>
-    </ul>
-</div>
+        <aside class="cart">
+            <h2>Mi Pedido</h2>
+            <ul id="lista"></ul>
+            <div class="totales">
+                <p id="subtotal">Subtotal: $0.00</p>
+                <p id="iva">IVA (19%): $0.00</p>
+                <h3 id="total">TOTAL: $0.00</h3>
+            </div>
+            
+            <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 15px;">
+                <button onclick="pagar()" style="background: #2ec4b6; color: white; font-weight: bold; padding: 12px; border: none; border-radius: 6px; cursor: pointer;">Pagar Pedido 💳</button>
+                <button onclick="vaciar()" style="background: #e71d36; color: white; padding: 8px; border: none; border-radius: 6px; cursor: pointer;">Vaciar Carrito</button>
+            </div>
+        </aside>
+    </div>
 
-<div class="card">
-    <h2>💬 Comentarios</h2>
-    <textarea id="comentario"></textarea>
-    <button onclick="comentar()">Enviar</button>
-    <ul id="lista"></ul>
-</div>
+    <section id="juego-section" class="juego">
+        <h2>Atrapa la Vaca</h2>
+        <p>Puntos: <span id="score">0</span></p>
+        <button id="cowBtn" onclick="jugar()">🐮</button>
+    </section>
 
-<div class="card">
-    <h2>🎮 Mini Juego (Adivina el número)</h2>
-    <p>Adivina un número del 1 al 10</p>
-    <input type="number" id="numero">
-    <button onclick="jugar()">Intentar</button>
-    <p class="game" id="resultado"></p>
-</div>
+    <footer>
+        <p>Carlos Oviedo - Jose Ramirez | Proyecto Restaurante Llanero &copy; 2026</p>
+    </footer>
 
-</div>
-
-<script>
-let likes = 0;
-
-function like() {
-    likes++;
-    document.getElementById("likes").innerText = likes;
-}
-
-function comentar() {
-    let texto = document.getElementById("comentario").value;
-    if(texto !== "") {
-        let li = document.createElement("li");
-        li.innerText = texto;
-        document.getElementById("lista").appendChild(li);
-        document.getElementById("comentario").value = "";
-    }
-}
-
-function modoOscuro() {
-    document.body.classList.toggle("dark");
-}
-
-let secreto = Math.floor(Math.random() * 10) + 1;
-
-function jugar() {
-    let num = document.getElementById("numero").value;
-    if(num == secreto) {
-        document.getElementById("resultado").innerText = "🎉 ¡Correcto!";
-    } else {
-        document.getElementById("resultado").innerText = "❌ Intenta otra vez";
-    }
-}
-</script>
-
+    <script src="app.js"></script>
 </body>
 </html>
